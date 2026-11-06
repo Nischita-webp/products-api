@@ -38,4 +38,9 @@ public class ProductService {
                 .filter(p -> p.getName().contains(name))
                 .toList();
     }
+
+    List<Product> products = new ArrayList<>();
+
+    products.add(new PhysicalProduct(2L, "Monitor", 249.99, 5.4, "60x40"));
+
 }

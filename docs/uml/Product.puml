@@ -30,4 +30,5 @@ class ProductController {
 ProductController ..> ProductService
 ' --> is an association: SOLID line
 ProductService --> Product
+
 @enduml
