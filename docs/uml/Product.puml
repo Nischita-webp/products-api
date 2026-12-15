@@ -1,8 +1,9 @@
 @startuml
-class Product {
+abstract class Product {
     - id : Long
     - name : String
     - price : double
+    + {abstract} getSummary() : String
     + getId() : Long
     + getName() : String
     + getPrice() : double
@@ -18,12 +19,15 @@ class ProductService {
     + addProduct(product : Product) : Product
     + deleteProduct(id : Long) : void
     + findByName(name : String) : List<Product>
+    + getAllSummaries() : List<String>
 }
 class ProductController {
     - productService : ProductService
     + getAllProducts() : List<Product>
     + getProductById(id : Long) : Product
-    + addProduct(product : Product) : Product
+    + search(name : String) : List<Product>
+    + getSummaries() : List<String>
+    + addProduct(product : DigitalProduct) : Product
     + deleteProduct(id : Long) : void
 }
 ' .> is a dependency: DASHED line, open arrow

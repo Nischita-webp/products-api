@@ -9,7 +9,12 @@ import java.util.Optional;
 public class ProductService {
 
     private List<Product> products = new ArrayList<>();
-    private Long nextId = 1L;
+    private Long nextId = 3L;
+
+    public ProductService() {
+        products.add(new DigitalProduct(1L, "E-book", 9.99, "/dl/1", 4.2));
+        products.add(new PhysicalProduct(2L, "Monitor", 249.99, 5.4, "60x40"));
+    }
 
     public List<Product> getAllProducts() {
         return products;
@@ -22,25 +27,26 @@ public class ProductService {
     }
 
     public Product addProduct(Product product) {
-        product.setId(nextId++); // use the value, then add one
+        product.setId(nextId++);
         products.add(product);
         return product;
     }
 
-    // Activity 4
     public void deleteProduct(Long id) {
         products.removeIf(p -> p.getId().equals(id));
     }
 
-    // Activity 5
     public List<Product> findByName(String name) {
         return products.stream()
                 .filter(p -> p.getName().contains(name))
                 .toList();
     }
 
-    List<Product> products = new ArrayList<>();
-
-    products.add(new PhysicalProduct(2L, "Monitor", 249.99, 5.4, "60x40"));
-
+    public List<String> getAllSummaries() {
+        List<String> summaries = new ArrayList<>();
+        for (Product p : products) {
+            summaries.add(p.getSummary());
+        }
+        return summaries;
+    }
 }
